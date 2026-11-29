@@ -3,26 +3,30 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.StringTokenizer;
 
-class Main {
-    public static void main(String[] args) throws IOException{
+public class Main {
+    public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        StringTokenizer st = new StringTokenizer(br.readLine(), " ");
-        int N = Integer.parseInt(st.nextToken());
-        int K = Integer.parseInt(st.nextToken());
-        int[] arr = new int[N+1];
-        arr[0] = 0;
-        st = new StringTokenizer(br.readLine(), " ");
-        for (int i = 1; i <= N; i++) {
-            arr[i] = Integer.parseInt(st.nextToken()) + arr[i-1];
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        int n = Integer.parseInt(st.nextToken());
+        int k = Integer.parseInt(st.nextToken());
+        st = new StringTokenizer(br.readLine());
+
+        int[] num = new int[n+1];
+        num[0] = 0;
+
+        for (int i = 1; i <= n; i++) {
+            num[i] = Integer.parseInt(st.nextToken()) + num[i-1];
         }
-        int left = 0; 
-        int right = K;
+
+        int left = 0;
+        int right = k;
         int max = Integer.MIN_VALUE;
-        while (right <= N) {
-            max = Math.max(arr[right]-arr[left], max);
+        while (right <= n) {
+            max = Math.max(max, num[right] - num[left]);
             left++;
             right++;
         }
+
         System.out.println(max);
     }
 }
