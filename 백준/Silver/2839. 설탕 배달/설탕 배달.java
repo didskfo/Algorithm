@@ -3,22 +3,22 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 
 public class Main {
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        int N = Integer.parseInt(br.readLine());
+        int n = Integer.parseInt(br.readLine());
         int answer = 0;
-        if (N % 5 == 0) {
-            System.out.println(N / 5);
+        if (n % 5 == 0) {
+            System.out.println(n/5);
         } else {
-            while (N > 0) {
+            while (n > 0) {
                 answer++;
-                N -= 3;
-                if (N % 5 == 0) {
-                    answer += N / 5;
+                n -= 3;
+                if (n % 5 == 0) {
+                    answer += n/5;
                     System.out.println(answer);
                     break;
-                } 
-                if (N < 3) {
+                }
+                if (n < 3) {
                     System.out.println(-1);
                     break;
                 }
