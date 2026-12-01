@@ -3,7 +3,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.StringTokenizer;
 
-class Main {
+public class Main {
     static String[] black = {
         "BWBWBWBW",
         "WBWBWBWB",
@@ -24,34 +24,42 @@ class Main {
         "WBWBWBWB",
         "BWBWBWBW"
     };
-    static String[] input;
-    public static void main(String[] args) throws IOException {
+
+    static char[][] arr;
+
+    public static void main(String[] args) throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer st = new StringTokenizer(br.readLine());
-        int N = Integer.parseInt(st.nextToken());
-        int M = Integer.parseInt(st.nextToken());
-        input = new String[N];
-        int min = 64;
-        for (int i = 0; i < N; i++) {
-            input[i] = br.readLine();
+        int n = Integer.parseInt(st.nextToken());
+        int m = Integer.parseInt(st.nextToken());
+
+        arr = new char[n][m];
+        for (int i = 0; i < n; i++) {
+            arr[i] = br.readLine().toCharArray();
         }
-        for (int i = 0; i < N-7; i++) {
-            for (int j = 0; j < M-7; j++) {
-                min = Math.min(count(i, j), min);
+
+        int min = Integer.MAX_VALUE;
+
+        for (int i = 0; i < n-7; i++) {
+            for (int j = 0; j < m-7; j++) {
+                min = Math.min(min, count(i, j));
             }
         }
+
         System.out.println(min);
     }
 
     static int count(int x, int y) {
-        int cnt_black = 0;
-        int cnt_white = 0;
+        int blackCnt = 0;
+        int whiteCnt = 0;
+
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
-                if (black[i].charAt(j) != input[x+i].charAt(y+j)) cnt_black++;
-                if (white[i].charAt(j) != input[x+i].charAt(y+j)) cnt_white++;
+                if (arr[x+i][y+j] != black[i].charAt(j)) blackCnt++;
+                if (arr[x+i][y+j] != white[i].charAt(j)) whiteCnt++;
             }
         }
-        return Math.min(cnt_black, cnt_white);
+
+        return Math.min(blackCnt, whiteCnt);
     }
 }
