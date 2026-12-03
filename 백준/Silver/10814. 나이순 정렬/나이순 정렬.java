@@ -2,39 +2,29 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.Collections;
 import java.util.List;
+import java.util.StringTokenizer;
 
-class User {
-    int age; 
-    String name;
-
-    public User(int age, String name) {
-        this.age = age;
-        this.name = name;
-    }
-}
-
-class Main {
-    public static void main(String[] args) throws IOException{
+public class Main {
+    public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         int n = Integer.parseInt(br.readLine());
-        List<User> lst = new ArrayList<>();
+        StringTokenizer st;
+        List<String[]> list = new ArrayList<>();
 
         for (int i = 0; i < n; i++) {
-            String[] input = br.readLine().split(" ");
-            lst.add(new User(Integer.parseInt(input[0]), input[1]));
+            st = new StringTokenizer(br.readLine());
+            list.add(new String[]{st.nextToken(), st.nextToken()});
         }
-        
-        lst.sort(new Comparator<User>() {
-            @Override
-            public int compare(User u1, User u2) {
-                return Integer.compare(u1.age, u2.age);
-            }
-        });
 
-        for (User user : lst) {
-            System.out.println(user.age + " " + user.name);
+        Collections.sort(list, (a, b) -> Integer.compare(Integer.parseInt(a[0]), Integer.parseInt(b[0])));
+
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < n; i++) {
+            sb.append(list.get(i)[0]).append(" ").append(list.get(i)[1]).append("\n");
         }
+
+        System.out.println(sb);
     }
 }
