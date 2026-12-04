@@ -3,29 +3,31 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
-class Main {
+public class Main {
     public static void main(String[] args) throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         int n = Integer.parseInt(br.readLine());
-        HashMap<String, Integer> map = new HashMap<>();
+        Set<String> set = new HashSet<>();
         for (int i = 0; i < n; i++) {
             String[] input = br.readLine().split(" ");
             if (input[1].equals("enter")) {
-                map.put(input[0], 1);
+                set.add(input[0]);
             } else {
-                map.remove(input[0]);
+                set.remove(input[0]);
             }
         }
+
+        List<String> list = new ArrayList<>(set);
+        Collections.sort(list, Collections.reverseOrder());
         StringBuilder sb = new StringBuilder();
-        List<String> keySet = new ArrayList<>(map.keySet());
-        Collections.sort(keySet);
-        Collections.reverse(keySet);
-        for (String key : keySet) {
-            sb.append(key + "\n");
+        for (int i = 0; i < list.size(); i++) {
+            sb.append(list.get(i)).append("\n");
         }
-        System.out.println(sb.toString());
+
+        System.out.print(sb);
     }
 }
