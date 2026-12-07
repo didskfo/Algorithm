@@ -2,18 +2,23 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.HashSet;
+import java.util.Set;
 
-class Main {
+public class Main {
     public static void main(String[] args) throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         String input = br.readLine();
-        HashSet<String> set = new HashSet<>();
-        for (int i = 0; i <= input.length(); i++) {
-            for (int j = 0; j < i; j++) {
-                String str = input.substring(j, i);
+        int n = input.length();
+
+        Set<String> set = new HashSet<>();
+
+        for (int i = 0; i <= n; i++) {
+            for (int j = i; j <= n; j++) {
+                String str = input.substring(i, j);
                 set.add(str);
             }
         }
-        System.out.println(set.size());
+
+        System.out.println(set.size()-1);
     }
 }
