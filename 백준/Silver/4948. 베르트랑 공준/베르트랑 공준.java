@@ -4,33 +4,39 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
-class Main {
-    static boolean[] prime = new boolean[246913];
+public class Main {
     public static void main(String[] args) throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        prime[0] = prime[1] = false;
-
-        List<Integer> primeList = new ArrayList<>();
-        for (int i = 2; i < 246913; i++) {
-            if (isPrime(i)) primeList.add(i);
+        StringBuilder sb = new StringBuilder();
+        List<Integer> prime = new ArrayList<>();
+        for (int i = 2; i <= 256912; i++) {
+            if (isPrime(i)) prime.add(i);
         }
 
         while (true) {
             int n = Integer.parseInt(br.readLine());
             if (n == 0) break;
+
             int cnt = 0;
-            for (int i = 0; i < primeList.size(); i++) {
-                if (primeList.get(i) > n && primeList.get(i) <= 2*n) {
+
+            for (int i = 0; i < prime.size(); i++) {
+                int a = prime.get(i);
+                if (a > n && a <= 2*n) {
                     cnt++;
                 }
             }
-            System.out.println(cnt);
+
+            sb.append(cnt).append("\n");
         }
+
+        System.out.println(sb);
     }
 
-    static boolean isPrime(int n) {
-        for (int i = 2; i <= Math.sqrt(n); i++) {
-            if (n%i == 0) return false;
-        } return true;
+    static boolean isPrime(int a) {
+        if (a == 0 || a == 1) return false;
+        for (int i = 2; i*i <= a; i++) {
+            if (a % i == 0) return false;
+        }
+        return true;
     }
 }
