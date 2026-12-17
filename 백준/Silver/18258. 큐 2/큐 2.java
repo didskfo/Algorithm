@@ -4,33 +4,24 @@ import java.io.InputStreamReader;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
-class Main {
+public class Main {
     public static void main(String[] args) throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         int n = Integer.parseInt(br.readLine());
         Deque<String> que = new ArrayDeque<>();
         StringBuilder sb = new StringBuilder();
+
         for (int i = 0; i < n; i++) {
             String[] input = br.readLine().split(" ");
-            switch(input[0]) {
-                case "push": que.add(input[1]);
-                            break;
-                case "pop": if (que.isEmpty()) sb.append(-1 + "\n");
-                            else sb.append(que.poll() + "\n");
-                            break;
-                case "size": sb.append(que.size() + "\n");
-                             break;
-                case "empty": if (que.isEmpty()) sb.append(1 + "\n");
-                              else sb.append(0 + "\n");
-                              break;
-                case "front": if (que.isEmpty()) sb.append(-1 + "\n");
-                              else sb.append(que.peek() + "\n");
-                              break;
-                case "back": if (que.isEmpty()) sb.append(-1 + "\n");
-                             else sb.append(que.peekLast() + "\n");
-                             break;
-            }
+            String str = input[0];
+            if (str.equals("push")) que.add(input[1]);
+            else if (str.equals("pop")) sb.append(que.isEmpty() ? -1 : que.pollFirst()).append("\n");
+            else if (str.equals("size")) sb.append(que.size()).append("\n");
+            else if (str.equals("empty")) sb.append(que.isEmpty() ? 1 : 0).append("\n");
+            else if (str.equals("front")) sb.append(que.isEmpty() ? -1 : que.peekFirst()).append("\n");
+            else sb.append(que.isEmpty() ? -1 : que.peekLast()).append("\n");
         }
-        System.out.println(sb.toString());
+
+        System.out.println(sb);
     }
 }
