@@ -1,35 +1,39 @@
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.LinkedList;
-import java.util.Queue;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.StringTokenizer;
 
-class Main {
+public class Main {
     public static void main(String[] args) throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        String[] input = br.readLine().split(" ");
-        int n = Integer.parseInt(input[0]);
-        int k = Integer.parseInt(input[1]);
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        int n = Integer.parseInt(st.nextToken());
+        int k = Integer.parseInt(st.nextToken());
+
         StringBuilder sb = new StringBuilder();
         sb.append("<");
-        Queue<Integer> que = new LinkedList<>();
+        
+        Deque<Integer> que = new ArrayDeque<>();
         for (int i = 1; i <= n; i++) {
             que.add(i);
         }
+
         int cnt = 1;
         while (!que.isEmpty()) {
-            int a = que.poll();
+            int num = que.pollFirst();
             if (cnt % k == 0) {
-                sb.append(a);
-                sb.append(", ");
+                sb.append(num).append(", ");
             } else {
-                que.add(a);
+                que.add(num);
             }
             cnt++;
-        } 
+        }
         sb.append(">");
+        
         String ans = sb.toString();
         ans = ans.replace(", >", ">");
-        System.out.println(ans);       
+        System.out.println(ans);   
     }
 }
