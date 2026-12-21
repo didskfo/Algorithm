@@ -8,37 +8,40 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-class Main {
+public class Main {
     public static void main(String[] args) throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         int n = Integer.parseInt(br.readLine());
-        int[] num = new int[n];
         double sum = 0;
+        int[] arr = new int[n];
         int min = 4000;
         int max = -4000;
         Map<Integer, Integer> map = new HashMap<>();
+
         for (int i = 0; i < n; i++) {
-            int a = Integer.parseInt(br.readLine());
-            num[i] = a;
-            sum += a;
-            map.put(a, map.getOrDefault(a, 0)+1);
-            min = Math.min(min, a);
-            max = Math.max(max, a);
+            int num = Integer.parseInt(br.readLine());
+            arr[i] = num;
+            sum += num;
+            map.put(num, map.getOrDefault(num, 0)+1);
+            min = Math.min(min, num);
+            max = Math.max(max, num);
         }
-        Arrays.sort(num);
+
+        Arrays.sort(arr);
         List<Integer> keySet = new ArrayList<>(map.keySet());
         keySet.sort((o1, o2) -> map.get(o2).compareTo(map.get(o1)));
-        List<Integer> lst = new ArrayList<>();
+        List<Integer> list = new ArrayList<>();
         int high = map.get(keySet.get(0));
         for (Integer key : keySet) {
-            if (map.get(key) == high) lst.add(key);
+            if (map.get(key) == high) list.add(key);
         }
-        Collections.sort(lst);
+        Collections.sort(list);
 
-        System.out.println(Math.round(sum/n));      // 산술평균
-        System.out.println(num[n/2]);   // 중앙값
-        if (lst.size() == 1) System.out.println(lst.get(0));    // 최빈값
-        else System.out.println(lst.get(1));                    // 최빈값
-        System.out.println(max - min);  // 범위
+        StringBuilder sb = new StringBuilder();
+        sb.append(Math.round(sum/n)).append("\n");
+        sb.append(arr[n/2]).append("\n");
+        sb.append(list.size()==1 ? list.get(0) : list.get(1)).append("\n");
+        sb.append(max - min).append("\n");
+        System.out.println(sb);
     }
 }
