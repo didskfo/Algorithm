@@ -3,24 +3,23 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.StringTokenizer;
 
-class Main {
+public class Main {
     static int n, m;
-    static boolean[] visit;
     static int[] selected;
+    static boolean[] visit;
     static StringBuilder sb = new StringBuilder();
     public static void main(String[] args) throws IOException{
-        try (BufferedReader br = new BufferedReader(new InputStreamReader(System.in))) {
-            StringTokenizer st = new StringTokenizer(br.readLine(), " ");
-            n = Integer.parseInt(st.nextToken());
-            m = Integer.parseInt(st.nextToken());
-            visit = new boolean[n+1];
-            selected = new int[m];
-            backTrack(0);
-            System.out.println(sb);
-        }
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        n = Integer.parseInt(st.nextToken());
+        m = Integer.parseInt(st.nextToken());
+        visit = new boolean[n+1];
+        selected = new int[m];
+        backTracking(0);
+        System.out.println(sb);
     }
 
-    static void backTrack(int cnt) {
+    static void backTracking(int cnt) {
         if (cnt == m) {
             for (int a : selected) {
                 sb.append(a).append(" ");
@@ -28,11 +27,12 @@ class Main {
             sb.append("\n");
             return;
         }
+
         for (int i = 1; i <= n; i++) {
             if (!visit[i]) {
                 visit[i] = true;
                 selected[cnt] = i;
-                backTrack(cnt+1);
+                backTracking(cnt+1);
                 visit[i] = false;
             }
         }
