@@ -1,35 +1,34 @@
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.StringTokenizer;
 
-class Main {
+public class Main {
+    static int n, m;
+    static int[] selected;
+    static StringBuilder sb = new StringBuilder();
     public static void main(String[] args) throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        String[] input = br.readLine().split(" ");
-        int n = Integer.parseInt(input[0]);
-        int m = Integer.parseInt(input[1]);
-        int[] num = new int[n];
-        for (int i = 0; i < n; i++) {
-            num[i] = i+1;
-        }
-        boolean[] visit = new boolean[n];
-        combination(num, visit, 0, 0, n, m);
+        StringTokenizer st = new StringTokenizer(br.readLine());
+        n = Integer.parseInt(st.nextToken());
+        m = Integer.parseInt(st.nextToken());
+        selected = new int[m];
+        backTracking(0, 1);
+        System.out.println(sb);
     }
 
-    public static void combination(int[] arr, boolean[] visit, int start, int depth, int n, int m) {
-        if (depth == m) {
-            for (int i = 0; i < n; i++) {
-                if (visit[i]) System.out.print(arr[i] + " ");
+    static void backTracking(int cnt, int start) {
+        if (cnt == m) {
+            for (int a : selected) {
+                sb.append(a).append(" ");
             }
-            System.out.println();
+            sb.append("\n");
             return;
         }
-        for (int i = start; i < n; i++) {
-            if (!visit[i]) {
-                visit[i] = true;
-                combination(arr, visit, i+1, depth+1, n, m);
-                visit[i] = false;
-            }
+
+        for (int i = start; i <= n; i++) {
+            selected[cnt] = i;
+            backTracking(cnt+1, i+1);
         }
     }
 }
